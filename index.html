@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microsoft</title>
+<style>
+:root{--blue:#2563eb;--bg1:#eef2f7;--bg2:#e8edf4;--text:#111827;--muted:#4b5563;--field:#353535}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,var(--bg1),var(--bg2));font-family:"Segoe UI",Arial,sans-serif;color:var(--text)}
+.card{width:min(484px,100%);background:#fff;border:1px solid #d6dbe3;border-radius:11px;box-shadow:0 12px 32px rgba(15,23,42,.10);padding:50px 50px 46px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:36px;font-size:25px;font-weight:650;letter-spacing:-.3px}.mark{display:grid;grid-template-columns:repeat(2,13px);grid-template-rows:repeat(2,13px);gap:2px}.mark i:nth-child(1){background:#f25022}.mark i:nth-child(2){background:#7fba00}.mark i:nth-child(3){background:#00a4ef}.mark i:nth-child(4){background:#ffb900}
+h1{font-size:30px;margin:0 0 16px;letter-spacing:-.5px} .intro{font-size:20px;line-height:1.55;color:var(--muted);margin:0 0 26px}
+label{display:block;font-size:17px;margin:18px 0 8px}.field{width:100%;height:59px;background:var(--field);color:#fff;border:1px solid #616161;border-radius:3px;padding:0 15px;font-size:18px;outline:none}.field::placeholder{color:#8e949d}.field:focus{border:2px solid #75a7ff;background:#303030}
+button{width:100%;height:58px;margin-top:30px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-size:20px;cursor:pointer}button:hover{background:#1d4ed8}button:focus{outline:3px solid #a9c5ff;outline-offset:2px}
+.footer{margin-top:33px;color:#6b7280;font-size:14px;line-height:1.8}.notice{margin-top:14px;color:#4b5563}
+.result{display:none;text-align:center;padding:10px 0}.warning-image{font-size:76px;line-height:1;margin:0 auto 20px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.12))}.result h2{font-size:28px;margin:0 0 14px}.result p{font-size:18px;line-height:1.55;color:#4b5563}.tip{background:#f3f6fb;border-left:4px solid var(--blue);text-align:left;padding:14px 16px;margin-top:24px;border-radius:3px;color:#374151;line-height:1.5}
+@media(max-width:540px){.card{padding:38px 28px}.brand{font-size:22px}.intro{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="card">
+<section id="login">
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Unternehmens-Anmeldung</span></div>
+<h1>Anmelden</h1>
+<p class="intro">Geben Sie Ihre geschäftliche Heilsarmee E-Mail-Adresse ein, um fortzufahren.</p>
+<form id="form" autocomplete="off">
+<label for="email">E-Mail-Adresse</label><input class="field" id="email" type="email" placeholder="name@unternehmen.ch">
+<label for="password">Kennwort</label><input class="field" id="password" type="password" placeholder="Kennwort">
+<button type="button" id="loginButton">Anmelden</button>
+</form>
+<div class="footer">©Microsoft Corporation<div class="notice">Heilsarmee.ch</div></div>
+</section>
+<section class="result" id="result">
+<div class="warning-image" role="img" aria-label="Warnsymbol">🎣</div><h2>Du bist auf eine Phishing-Simulation hereingefallen</h2>
+<p>Keine Sorge: Dies war ein interner Sicherheitstest. Die Anmeldung wurde nicht ausgeführt und die eingegebenen Inhalte wurden weder gespeichert noch übertragen.</p>
+<div class="tip"><strong>Hinweis:</strong> Prüfen Sie vor einer Anmeldung immer die Webadresse und melden Sie verdächtige Nachrichten an die interne IT-Sicherheit.</div>
+</section>
+</main>
+<script>
+function showWarning(){document.getElementById('email').value='';document.getElementById('password').value='';document.getElementById('login').style.display='none';document.getElementById('result').style.display='block';} document.getElementById('loginButton').addEventListener('click',showWarning);
+</script>
+</body></html>
